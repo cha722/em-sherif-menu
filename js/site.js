@@ -18,7 +18,16 @@
 
   // Glide between wheel steps on computers. Phones already scroll smoothly.
   if (!calm && window.Lenis && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    window.lenis = new Lenis({ lerp: .1, anchors: true, autoRaf: true });
+    const lenis = window.lenis = new Lenis({ lerp: .1, autoRaf: true });
+    const spot = el => el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
+    document.addEventListener('click', e => {
+      const href = e.target.closest('a[href^="#"]')?.getAttribute('href'), el = href?.length > 1 && document.getElementById(href.slice(1));
+      if (!el || e.defaultPrevented) return;
+      e.preventDefault();
+      history.replaceState(null, '', href);
+      const land = tries => lenis.scrollTo(spot(el), { onComplete: () => { if (tries && Math.abs(spot(el) - scrollY) > 4) land(tries - 1); } });
+      land(2);
+    });
   }
 
   // Reveals
