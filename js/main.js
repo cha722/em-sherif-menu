@@ -3,7 +3,7 @@
   const $ = s => document.querySelector(s);
   const all = (s, r = document) => [...r.querySelectorAll(s)];
   const calm = !document.documentElement.classList.contains('js');
-  const paused = () => $('#still').getAttribute('aria-pressed') === 'true';
+  const paused = () => $('#still')?.getAttribute('aria-pressed') === 'true';
 
   // Tile border
   const tile = '<svg width="48" height="48" viewBox="0 0 64 64"><path fill="#fffff7" d="M0 0h64v64H0z"/><path fill="#183861" d="M0 0h26A26 26 0 0 1 0 26ZM64 64H38a26 26 0 0 1 26-26ZM64 0v26A26 26 0 0 1 38 0ZM0 64V38a26 26 0 0 1 26 26Z"/><path fill="#8c2138" d="M32 12l7 13 13 7-13 7-7 13-7-13-13-7 13-7Z"/><circle cx="32" cy="32" r="5" fill="#dcb566"/></svg>';
@@ -41,11 +41,11 @@
 
     // Scenes only move while they are on screen
     const live = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)));
-    all('.scene, .mq').forEach(el => live.observe(el));
+    all('.scene, .mq, .feast, .slim').forEach(el => live.observe(el));
 
     // Plates lean towards the pointer
-    const hero = $('.hero');
-    hero.addEventListener('pointermove', e => {
+    const hero = $('.hero, .feast');
+    hero?.addEventListener('pointermove', e => {
       if (paused() || e.pointerType !== 'mouse') return;
       hero.style.setProperty('--mx', (e.clientX / innerWidth - .5) * 2);
       hero.style.setProperty('--my', (e.clientY / innerHeight - .5) * 2);
@@ -58,6 +58,7 @@
       for (let i = 0; i < 9; i++) {
         const b = document.createElement('div');
         b.className = 'bit';
+        if (!herbs.length) return;
         b.append(herbs[i % herbs.length].cloneNode(true));
         b.style.left = `${e.clientX - 9}px`; b.style.top = `${e.clientY - 14}px`;
         document.body.append(b);
@@ -71,14 +72,15 @@
     });
   }
 
-  $('#still').addEventListener('click', e => {
+  $('#still')?.addEventListener('click', e => {
     const on = !paused();
     e.currentTarget.setAttribute('aria-pressed', on);
     document.body.classList.toggle('still', on);
   });
 
   // Highlight the section being read
-  const nav = $('.nav nav'), links = all('a', nav), sections = all('section'), pill = $('#pill');
+  const nav = $('.nav nav'), links = nav ? all('a', nav) : [], sections = all('section'), pill = $('#pill');
+  if (!nav) return;  // the home page has no section bar
   let current = -1, queued = false;
   const place = () => {
     const a = links[current];

@@ -1,20 +1,24 @@
-# Em Sherif Café food menu
+# Em Sherif Café website
 
-A static, animated menu website. No build step and no dependencies: open `index.html`, or upload the folder to any web host.
+A static, animated website. No build step and no dependencies: open `index.html`, or upload the folder to any web host.
 
 | File | What it holds |
 | --- | --- |
-| `index.html` | All text: dishes, descriptions, prices, notes |
-| `css/style.css` | Design and animations (colours are at the top) |
-| `js/main.js` | Scroll effects and navigation |
-| `assets/` | Vector logo and browser tab icon |
+| `index.html` | Home: story, menus, gallery, family, locations |
+| `menu.html` | Food menu |
+| `drinks.html` | Beverages and cocktails |
+| `sweets.html` | Sweets, tea, coffee, digestifs |
+| `css/style.css` | Colours, menu design and food animations |
+| `css/site.css` | Header, home page, drinks lists |
+| `js/` | Scroll effects, navigation, gallery, locations |
+| `assets/` | Vector logo, icon and photos |
 
 ## Change a dish or price
 
-Find the dish in `index.html` and edit its line:
+Find the dish in its page and edit the line:
 
 ```html
 <li><h3>HUMMUS</h3><span class="price">8.50</span><p>Chickpea dip, tahini, lemon, extra virgin olive oil</p></li>
 ```
 
-The Em Sherif name, logo and menu belong to their owner.
+The Em Sherif name, logo, photos and menu belong to their owner.
