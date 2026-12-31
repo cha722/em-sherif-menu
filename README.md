@@ -9,7 +9,8 @@ A static, animated website. No build step and no dependencies: open `index.html`
 | `drinks.html` | Beverages and cocktails |
 | `sweets.html` | Sweets, tea, coffee, digestifs |
 | `css/style.css` | Colours, menu design and food animations |
-| `css/site.css` | Header, home page, drinks lists |
+| `css/site.css` | Header, shared home sections, drinks lists |
+| `css/home.css`, `js/home.js` | Logo fly-through, spinning table, kitchen ride, globe |
 | `js/` | Scroll effects, navigation, gallery, locations |
 | `assets/` | Vector logo, icon and photos |
 

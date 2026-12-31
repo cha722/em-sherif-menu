@@ -62,6 +62,7 @@
   const cities = all('#cities a');
   const pick = a => {
     cities.forEach(c => c === a ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current'));
+    dispatchEvent(new CustomEvent('city', { detail: a }));
     all('.place').forEach(p => p.classList.toggle('on', '#' + p.id === a.getAttribute('href')));
   };
   if (cities.length) {
@@ -70,6 +71,50 @@
       e.preventDefault(); pick(a);
       a.parentElement.scrollTo({ left: a.offsetLeft - a.parentElement.offsetLeft - 20, behavior: 'smooth' });
     }));
+    window.pickCity = pick;
     pick(cities.find(a => a.getAttribute('href') === location.hash) || cities[0]);
   }
+
+  if (calm) return;
+
+  // Page change: patterned tiles sweep across the screen
+  const tile = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#fffff7" d="M0 0h64v64H0z"/><path fill="#1a3a9c" d="M0 0h26A26 26 0 0 1 0 26ZM64 64H38a26 26 0 0 1 26-26ZM64 0v26A26 26 0 0 1 38 0ZM0 64V38a26 26 0 0 1 26 26Z"/><path fill="#c4163f" d="M32 12l7 13 13 7-13 7-7 13-7-13-13-7 13-7Z"/><circle cx="32" cy="32" r="5" fill="#ffc23f"/></svg>';
+  const sweep = out => {
+    const cols = Math.max(4, Math.round(innerWidth / 130)), rows = Math.ceil(innerHeight / (innerWidth / cols));
+    const w = document.createElement('div');
+    w.id = 'wipe'; w.className = out ? 'out' : '';
+    w.style.cssText = `grid-template-columns: repeat(${cols}, 1fr); grid-auto-rows: ${innerWidth / cols}px; --tile: url("data:image/svg+xml,${encodeURIComponent(tile)}")`;
+    w.innerHTML = Array.from({ length: cols * rows }, (_, i) => `<i style="--i:${i % cols + Math.floor(i / cols)}"></i>`).join('');
+    document.body.append(w);
+    return { w, time: (cols + rows) * 26 + 430 };
+  };
+  const remember = v => { try { v ? sessionStorage.wipe = 1 : sessionStorage.removeItem('wipe'); } catch (e) { } };
+  if (document.documentElement.classList.contains('arrive')) {
+    remember(false);
+    const { w, time } = sweep(true);
+    document.documentElement.classList.remove('arrive');
+    setTimeout(() => w.remove(), time);
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
+    const href = a.getAttribute('href'), here = location.pathname.split('/').pop() || 'index.html';
+    if (!/^[a-z]+\.html/.test(href) || href.split('#')[0] === here) return;
+    e.preventDefault();
+    remember(true);
+    const { time } = sweep(false);
+    setTimeout(() => (window.pageGo || (h => { location.href = h; }))(href), time);
+  });
+  addEventListener('pageshow', e => { if (e.persisted) { remember(false); $('#wipe')?.remove(); } });
+
+  // Scenes lean towards the pointer
+  all('.scene').forEach(s => {
+    s.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = s.getBoundingClientRect();
+      s.style.setProperty('--tx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(2));
+      s.style.setProperty('--ty', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(2));
+    });
+    s.addEventListener('pointerleave', () => { s.style.setProperty('--tx', 0); s.style.setProperty('--ty', 0); });
+  });
 })();
