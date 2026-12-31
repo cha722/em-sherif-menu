@@ -46,7 +46,7 @@
     // Plates lean towards the pointer
     const hero = $('.hero');
     hero.addEventListener('pointermove', e => {
-      if (paused()) return;
+      if (paused() || e.pointerType !== 'mouse') return;
       hero.style.setProperty('--mx', (e.clientX / innerWidth - .5) * 2);
       hero.style.setProperty('--my', (e.clientY / innerHeight - .5) * 2);
     });
@@ -97,7 +97,8 @@
     place();
   };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener('resize', () => { update(); place(); });
+  let width = innerWidth;  // phones fire resize whenever the address bar hides
+  addEventListener('resize', () => { update(); if (innerWidth !== width) { width = innerWidth; place(); } });
   document.fonts?.ready.then(place);
   update();
 })();
