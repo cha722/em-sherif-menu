@@ -10,12 +10,18 @@
     burger.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     panel.classList.toggle('open', open);
     document.body.style.overflow = open ? 'hidden' : '';
+    window.lenis?.[open ? 'stop' : 'start']();
   };
   burger.addEventListener('click', () => toggle(burger.getAttribute('aria-expanded') !== 'true'));
   panel.addEventListener('click', e => { if (e.target.closest('a')) toggle(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
 
-  // Reveals and slow photo drift
+  // Glide between wheel steps on computers. Phones already scroll smoothly.
+  if (!calm && window.Lenis && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    window.lenis = new Lenis({ lerp: .1, anchors: true, autoRaf: true });
+  }
+
+  // Reveals
   if (!calm) {
     const see = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
@@ -23,7 +29,7 @@
     }), { rootMargin: '0px 0px -8% 0px' });
     all('.rv, .shot, .pour-list').forEach(el => see.observe(el));
   }
-  const shots = all('.shot'), top = $('.top');
+  const top = $('.top');
   let last = 0, queued = false;
   const move = () => {
     queued = false;
@@ -31,11 +37,6 @@
     if (document.body.classList.contains('home')) {
       top.classList.toggle('solid', y > h * .6);
       if (Math.abs(y - last) > 6) { top.classList.toggle('away', y > last && y > h); last = y; }
-    }
-    if (calm) return;
-    for (const s of shots) {
-      const r = s.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < h) s.style.setProperty('--p', ((h - r.top) / (h + r.height)).toFixed(3));
     }
   };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(move); } }, { passive: true });
@@ -86,7 +87,7 @@
     w.style.cssText = `grid-template-columns: repeat(${cols}, 1fr); grid-auto-rows: ${innerWidth / cols}px; --tile: url("data:image/svg+xml,${encodeURIComponent(tile)}")`;
     w.innerHTML = Array.from({ length: cols * rows }, (_, i) => `<i style="--i:${i % cols + Math.floor(i / cols)}"></i>`).join('');
     document.body.append(w);
-    return { w, time: (cols + rows) * 26 + 430 };
+    return { w, time: (cols + rows) * 18 + 400 };
   };
   const remember = v => { try { v ? sessionStorage.wipe = 1 : sessionStorage.removeItem('wipe'); } catch (e) { } };
   if (document.documentElement.classList.contains('arrive')) {

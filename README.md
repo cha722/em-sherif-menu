@@ -1,6 +1,6 @@
 # Em Sherif Café website
 
-A static, animated website. No build step and no dependencies: open `index.html`, or upload the folder to any web host.
+A static, animated website. No build step: open `index.html`, or upload the folder to any web host.
 
 | File | What it holds |
 | --- | --- |
@@ -11,6 +11,8 @@ A static, animated website. No build step and no dependencies: open `index.html`
 | `css/style.css` | Colours, menu design and food animations |
 | `css/site.css` | Header, shared home sections, drinks lists |
 | `css/home.css`, `js/home.js` | Logo fly-through, spinning table, kitchen ride, globe |
+| `js/pen.js`, `js/globe-dots.js` | Data for the handwritten logo and the globe |
+| `js/lenis.min.js` | Smooth wheel scrolling (Lenis, MIT licence) |
 | `js/` | Scroll effects, navigation, gallery, locations |
 | `assets/` | Vector logo, icon and photos |
 
