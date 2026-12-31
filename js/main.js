@@ -6,7 +6,7 @@
   const paused = () => $('#still')?.getAttribute('aria-pressed') === 'true';
 
   // Tile border
-  const tile = '<svg width="48" height="48" viewBox="0 0 64 64"><path fill="#fffff7" d="M0 0h64v64H0z"/><path fill="#1a3a9c" d="M0 0h26A26 26 0 0 1 0 26ZM64 64H38a26 26 0 0 1 26-26ZM64 0v26A26 26 0 0 1 38 0ZM0 64V38a26 26 0 0 1 26 26Z"/><path fill="#c4163f" d="M32 12l7 13 13 7-13 7-7 13-7-13-13-7 13-7Z"/><circle cx="32" cy="32" r="5" fill="#ffc23f"/></svg>';
+  const tile = '<svg width="48" height="48" viewBox="0 0 64 64"><path fill="#fffff7" d="M0 0h64v64H0z"/><path fill="#183861" d="M0 0h26A26 26 0 0 1 0 26ZM64 64H38a26 26 0 0 1 26-26ZM64 0v26A26 26 0 0 1 38 0ZM0 64V38a26 26 0 0 1 26 26Z"/><path fill="#b39152" d="M32 12l7 13 13 7-13 7-7 13-7-13-13-7 13-7Z"/><circle cx="32" cy="32" r="5" fill="#fffff7"/></svg>';
   const count = Math.ceil(Math.max(innerWidth, screen.width) / 48) + 1;
   all('.tiles').forEach(t => { t.innerHTML = Array.from({ length: count }, (_, i) => `<i style="--i:${i % 40}">${tile}</i>`).join(''); });
 

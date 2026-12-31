@@ -37,16 +37,20 @@
     if (out >= 1) return;
     const k = clamp(t / .7), s = s0 * Math.exp(Math.log(90 / s0) * k ** 1.7);
     const px = mix(w / 2 + (fx - 732.5) * s0, w / 2, clamp(k * 1.6)), py = mix(top + fy * s0, h / 2, clamp(k * 1.6));
-    const sky = g.createRadialGradient(w / 2, h * .42, 0, w / 2, h * .42, Math.max(w, h) * .75);
-    sky.addColorStop(0, '#2f5fd6'); sky.addColorStop(1, '#122a78');
     g.globalAlpha = 1 - out;
-    g.fillStyle = sky; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#fffff7'; g.fillRect(0, 0, w, h);
     g.globalAlpha = 1;
     g.save();
     g.globalCompositeOperation = 'destination-out';
     if (wrote < 1) { g.beginPath(); g.rect(w / 2 + wide * (.52 - 1.04 * wrote), 0, w, h); g.clip(); }
     g.translate(px, py); g.scale(s, s); g.translate(-fx, -fy);
     letters.forEach(p => g.fill(p, 'evenodd'));
+    // The letters start in the logo's own navy, then turn into the window
+    const ink = 1 - clamp((t - .03) / .2);
+    if (ink > 0) {
+      g.globalCompositeOperation = 'source-over'; g.globalAlpha = ink; g.fillStyle = '#183861';
+      letters.forEach(p => g.fill(p, 'evenodd'));
+    }
     g.restore();
   };
 
@@ -105,7 +109,7 @@
   };
 
   /* 4. Sideways ride */
-  const ride = $('.ride'), track = $('.track'), pin = $('.pin'), stops = all('.stop');
+  const ride = $('.ride'), track = $('.track'), stops = all('.stop');
   let wasPhone = null;
   const roll = () => {
     if (phone.matches) { if (wasPhone !== true) { track.style.transform = ''; wasPhone = true; } return; }
@@ -115,7 +119,6 @@
     const t = clamp(-r.top / (r.height - innerHeight)), x = t * (stops.length - 1);
     track.style.transform = `translate3d(${-x * innerWidth}px, 0, 0)`;
     stops.forEach((s, i) => s.style.setProperty('--off', clamp(i - x, -1, 1).toFixed(3)));
-    pin.style.setProperty('--now', stops[Math.round(x)].dataset.c);
   };
 
   /* 5. The globe turns to the chosen city */
@@ -139,18 +142,16 @@
     }
     const { g, w, h } = fit(globe), size = Math.min(w, h) * .47;
     g.clearRect(0, 0, w, h);
-    const sea = g.createRadialGradient(w * .38, h * .32, 0, w / 2, h / 2, size);
-    sea.addColorStop(0, '#3f74ea'); sea.addColorStop(1, '#12297a');
-    g.fillStyle = sea; g.beginPath(); g.arc(w / 2, h / 2, size, 0, 7); g.fill();
-    g.strokeStyle = '#f5bb5499'; g.lineWidth = 1; g.stroke();
-    g.fillStyle = '#cfe0f0';
+    g.fillStyle = '#183861'; g.beginPath(); g.arc(w / 2, h / 2, size, 0, 7); g.fill();
+    g.strokeStyle = '#c9a26299'; g.lineWidth = 1; g.stroke();
+    g.fillStyle = '#fffff7';
     const dot = size / 175;
     for (const v of land) { const [x, y, z] = project(v, size, w, h); if (z > 0) { g.globalAlpha = .2 + z * .75; g.fillRect(x - dot * z, y - dot * z, dot * 2 * z, dot * 2 * z); } }
     g.globalAlpha = 1;
     const home = towns[0], since = now - chosen;
     if (aim !== home) {
       const n = 60, upto = clamp((since - 250) / 1100) * n, om = Math.acos(clamp(home.v[0] * aim.v[0] + home.v[1] * aim.v[1] + home.v[2] * aim.v[2], -1, 1)) || .001;
-      g.strokeStyle = '#ffd27a'; g.lineWidth = 2; g.beginPath(); let pen = false;
+      g.strokeStyle = '#dcc48f'; g.lineWidth = 2; g.beginPath(); let pen = false;
       for (let i = 0; i <= upto; i++) {
         const f = i / n, p = Math.sin((1 - f) * om) / Math.sin(om), q = Math.sin(f * om) / Math.sin(om), up = 1 + Math.sin(f * Math.PI) * om * .22;
         const [x, y, z] = project(home.v.map((c, j) => (c * p + aim.v[j] * q) * up), size, w, h);
@@ -161,11 +162,11 @@
     spots = towns.map(t => ({ t, p: project(t.v, size, w, h) })).filter(s => s.p[2] > 0);
     for (const { t, p: [x, y] } of spots) {
       const me = t === aim;
-      g.fillStyle = me ? '#ffd98c' : '#ff6f5e'; g.beginPath(); g.arc(x, y, me ? 7 : 4, 0, 7); g.fill();
+      g.fillStyle = me ? '#fffff7' : '#d8b878'; g.beginPath(); g.arc(x, y, me ? 7 : 4, 0, 7); g.fill();
       if (me) {
         const k = (now % 1800) / 1800;
-        g.strokeStyle = `rgba(255, 217, 140, ${1 - k})`; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 7 + k * 26, 0, 7); g.stroke();
-        g.font = '500 16px Montserrat, Arial, sans-serif'; g.lineWidth = 5; g.lineJoin = 'round'; g.strokeStyle = '#12297a'; g.fillStyle = '#fffff7';
+        g.strokeStyle = `rgba(255, 255, 247, ${1 - k})`; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 7 + k * 26, 0, 7); g.stroke();
+        g.font = '500 16px Montserrat, Arial, sans-serif'; g.lineWidth = 5; g.lineJoin = 'round'; g.strokeStyle = '#183861'; g.fillStyle = '#fffff7';
         g.strokeText(t.a.textContent, x + 15, y - 12); g.fillText(t.a.textContent, x + 15, y - 12);
       }
     }

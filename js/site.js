@@ -78,7 +78,7 @@
   if (calm) return;
 
   // Page change: patterned tiles sweep across the screen
-  const tile = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#fffff7" d="M0 0h64v64H0z"/><path fill="#1a3a9c" d="M0 0h26A26 26 0 0 1 0 26ZM64 64H38a26 26 0 0 1 26-26ZM64 0v26A26 26 0 0 1 38 0ZM0 64V38a26 26 0 0 1 26 26Z"/><path fill="#c4163f" d="M32 12l7 13 13 7-13 7-7 13-7-13-13-7 13-7Z"/><circle cx="32" cy="32" r="5" fill="#ffc23f"/></svg>';
+  const tile = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#fffff7" d="M0 0h64v64H0z"/><path fill="#183861" d="M0 0h26A26 26 0 0 1 0 26ZM64 64H38a26 26 0 0 1 26-26ZM64 0v26A26 26 0 0 1 38 0ZM0 64V38a26 26 0 0 1 26 26Z"/><path fill="#b39152" d="M32 12l7 13 13 7-13 7-7 13-7-13-13-7 13-7Z"/><circle cx="32" cy="32" r="5" fill="#fffff7"/></svg>';
   const sweep = out => {
     const cols = Math.max(4, Math.round(innerWidth / 130)), rows = Math.ceil(innerHeight / (innerWidth / cols));
     const w = document.createElement('div');

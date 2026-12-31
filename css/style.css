@@ -1,10 +1,9 @@
 :root {
   color-scheme: light;
-  --navy: #1a3a9c;
-  --deep: #0e1f5e;
+  --navy: #183861;
   --ivory: #fffff7;
-  --pom: #c4163f;
-  --brass: #f0a830;
+  --linen: #f1ebdf;
+  --brass: #b39152;
   --ease: cubic-bezier(.22, .8, .2, 1);
   --slow: cubic-bezier(.7, 0, .2, 1);
 }
@@ -23,7 +22,7 @@ svg { display: block; }
 .skip:focus { top: 16px; }
 
 /* Hero */
-.hero { position: relative; min-height: min(100vh, 920px); min-height: min(100svh, 920px); display: grid; place-items: center; background: radial-gradient(circle at 50% 38%, #2f5fd6, var(--navy) 46%, #122a78); color: var(--ivory); overflow: hidden; padding: 130px 20px; }
+.hero { position: relative; min-height: min(100vh, 920px); min-height: min(100svh, 920px); display: grid; place-items: center; background: var(--navy); color: var(--ivory); overflow: hidden; padding: 130px 20px; }
 .hero .lattice { position: absolute; inset: 0; width: 100%; height: 100%; color: #fff; opacity: .05; }
 .hero .in { position: relative; z-index: 3; text-align: center; max-width: 480px; }
 .hero .logo { width: min(380px, 66vw); margin: auto; }
@@ -45,12 +44,12 @@ svg { display: block; }
 .tiles i { flex: 0 0 48px; height: 48px; transition: transform 1s var(--ease); transition-delay: calc(var(--i) * 30ms); }
 .tiles i:hover { transform: rotate(90deg); transition-delay: 0s; }
 .js .tiles:not(.in-view) i { transform: perspective(400px) rotateY(90deg); }
-.mq { overflow: hidden; background: var(--pom); color: var(--ivory); padding: 16px 0; white-space: nowrap; }
+.mq { overflow: hidden; background: var(--navy); color: var(--ivory); padding: 16px 0; white-space: nowrap; }
 .mq div { display: inline-block; animation: slide 90s linear infinite; }
 .mq span { font: italic 400 23px/1.3 "Crimson Pro", Georgia, serif; margin-right: 56px; }
 
 /* Navigation */
-.nav { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 24px; height: 70px; padding: 0 clamp(16px, 3vw, 44px); background: var(--ivory); border-bottom: 1px solid #1a3a9c1f; }
+.nav { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 24px; height: 70px; padding: 0 clamp(16px, 3vw, 44px); background: var(--ivory); border-bottom: 1px solid #1838611f; }
 .nav > a svg { height: 34px; width: auto; }
 .nav nav { position: relative; flex: 1; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; padding: 13px 0; }
 .nav nav::-webkit-scrollbar { display: none; }
@@ -58,16 +57,16 @@ svg { display: block; }
 .nav nav a:first-of-type { margin-left: auto; }
 .nav nav a:last-of-type { margin-right: auto; }
 .nav nav a[aria-current] { color: var(--ivory); }
-.nav nav a:hover:not([aria-current]) { color: var(--pom); }
+.nav nav a:hover:not([aria-current]) { color: var(--navy); }
 #pill { position: absolute; top: 13px; left: 0; height: 44px; width: 0; border-radius: 99px; background: var(--navy); transition: transform .7s var(--ease), width .7s var(--ease); }
-#still { flex: none; width: 44px; height: 44px; padding: 13px; border: 1px solid #1a3a9c55; border-radius: 99px; background: none; color: var(--navy); cursor: pointer; transition: background .3s, color .3s; }
+#still { flex: none; width: 44px; height: 44px; padding: 13px; border: 1px solid #18386155; border-radius: 99px; background: none; color: var(--navy); cursor: pointer; transition: background .3s, color .3s; }
 #still:hover { background: var(--navy); color: var(--ivory); }
 #still svg { width: 100%; }
 #still[aria-pressed=true] .a, #still[aria-pressed=false] .b { display: none; }
 
 /* Sections: moving scene beside the dishes */
 section { display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); }
-.scene { background: radial-gradient(circle at 32% 18%, #ffffff3d, #ffffff00 62%), var(--c); }
+.scene { background: var(--c); }
 .scene > svg { position: sticky; top: 70px; width: 100%; height: min(calc(100vh - 70px), 780px); overflow: hidden; padding: 4%; }
 section:nth-of-type(even) .scene { order: 2; }
 .list { padding: clamp(44px, 7vw, 104px) clamp(20px, 6vw, 92px); }
@@ -84,7 +83,7 @@ h2 span > span { display: inline-block; transition: transform 1.2s var(--ease); 
 .items li > * { transition: transform .7s var(--ease), opacity 1s ease; }
 
 /* Footer */
-footer { position: relative; overflow: hidden; background: var(--deep); color: var(--ivory); text-align: center; padding: clamp(72px, 8vw, 116px) 20px 48px; }
+footer { position: relative; overflow: hidden; background: var(--navy); color: var(--ivory); text-align: center; padding: clamp(72px, 8vw, 116px) 20px 48px; }
 footer .lattice { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .05; }
 footer > :not(.lattice) { position: relative; }
 footer .logo { width: 210px; margin: 0 auto 44px; }

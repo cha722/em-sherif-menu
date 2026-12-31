@@ -3,31 +3,31 @@
 /* 1. Fly through the calligraphy into the café */
 #veil, .under { display: none; }
 .js .zoom { height: 290vh; }
-.js .zoom .cover { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; background: var(--deep); }
+.js .zoom .cover { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; background: var(--navy); }
 .js .slides img { transform: scale(calc(1.35 - var(--t, 0) * .35)); }
 .js .cover::after { opacity: var(--copy, 0); }
 .js .cover .in { opacity: var(--copy, 0); transform: translateY(calc((1 - var(--copy, 0)) * 50px)); }
 .js .zoom:not(.inside) .cover .in { visibility: hidden; }
 .js #veil { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
-.js .under { display: grid; justify-items: center; position: absolute; z-index: 4; left: 0; right: 0; top: calc(var(--base, 60) * 1%); bottom: 18px; align-content: space-between; color: var(--ivory); opacity: calc(1 - var(--t, 0) * 7); pointer-events: none; }
+.js .under { display: grid; justify-items: center; position: absolute; z-index: 4; left: 0; right: 0; top: calc(var(--base, 60) * 1%); bottom: 18px; align-content: space-between; color: var(--navy); opacity: calc(1 - var(--t, 0) * 7); pointer-events: none; }
 .under svg { width: min(46vw, 48vh, 420px); animation: rise 1.4s 1.2s var(--ease) both; }
 .under span { display: grid; justify-items: center; gap: 8px; font-size: 14px; animation: rise 1.4s 1.6s var(--ease) both; }
-.under i { width: 1px; height: 28px; background: linear-gradient(var(--ivory), var(--ivory)) 0 0 / 1px 45% no-repeat #ffffff33; animation: drip 2.2s var(--slow) infinite; }
+.under i { width: 1px; height: 28px; background: linear-gradient(var(--navy), var(--navy)) 0 0 / 1px 45% no-repeat #18386130; animation: drip 2.2s var(--slow) infinite; }
 
 /* 2. Dish names that race with the scroll */
-.rush { overflow: hidden; background: var(--pom); color: var(--ivory); padding: clamp(18px, 2.6vw, 38px) 0; }
+.rush { overflow: hidden; background: var(--navy); color: var(--ivory); padding: clamp(18px, 2.6vw, 38px) 0; }
 .rush div { display: flex; width: max-content; will-change: transform; }
-.rush span { flex: none; padding-right: .5em; font-weight: 700; font-size: clamp(48px, 9vw, 138px); line-height: 1.12; text-transform: uppercase; }
-.rush div:nth-child(2) span { font: italic 400 clamp(46px, 8.6vw, 132px)/1.12 "Crimson Pro", Georgia, serif; text-transform: none; color: #ffcf87; }
+.rush span { flex: none; padding-right: .5em; font-weight: 300; letter-spacing: .03em; font-size: clamp(46px, 8.4vw, 128px); line-height: 1.16; text-transform: uppercase; }
+.rush div:nth-child(2) span { font: italic 400 clamp(46px, 8.6vw, 132px)/1.12 "Crimson Pro", Georgia, serif; text-transform: none; color: #eec7a4; }
 
 .js .read span { opacity: .18; transition: opacity .5s; }
 .js .read span.lit { opacity: 1; }
 
 /* 3. Spin the table */
-.susan { position: relative; height: max(100vh, 740px); height: max(100svh, 740px); overflow: hidden; background: radial-gradient(circle at 50% 20%, #2f5fd6, var(--navy) 60%, #122a78); color: var(--ivory); text-align: center; --d: min(1240px, 128vh); --r: calc(var(--d) * .385); }
+.susan { position: relative; height: max(100vh, 740px); height: max(100svh, 740px); overflow: hidden; background: var(--linen); text-align: center; --d: min(1240px, 128vh); --r: calc(var(--d) * .385); }
 .susan .lattice { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .05; }
 .say { position: relative; z-index: 3; padding: clamp(40px, 6.5vh, 74px) 20px 0; }
-.susan .small { margin: 0 0 10px; font: italic 400 24px/1.3 "Crimson Pro", Georgia, serif; text-transform: none; color: #ffd27a; }
+.susan .small { margin: 0 0 10px; font: italic 400 24px/1.3 "Crimson Pro", Georgia, serif; text-transform: none; color: #7d5f22; }
 .dish { display: grid; }
 .say-one { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(26px); transition: opacity .35s, transform .7s var(--ease), visibility .35s; }
 .say-one.on { visibility: visible; opacity: 1; transform: none; transition-delay: .12s; }
@@ -36,9 +36,9 @@
 .dish .cost { margin-top: 4px; font-size: 19px; font-weight: 500; }
 .dish a { display: inline-block; padding: 9px 0; font-size: 15px; text-underline-offset: 6px; }
 .disc { position: absolute; left: 50%; top: max(330px, 45%); width: var(--d); height: var(--d); margin-left: calc(var(--d) / -2); border-radius: 50%; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; transform: rotate(calc(var(--turn, 0) * 1deg)); will-change: transform;
-  background: radial-gradient(circle, #6e4428 0 21%, #8a5a36 21.4% 46%, #7a4c2c 46.4% 60%, #93623c 60.4% 100%); box-shadow: inset 0 0 0 10px #5b3720, inset 0 0 0 13px #f5bb54, 0 -10px 90px #0006; }
+  background: var(--navy); box-shadow: inset 0 0 0 12px var(--navy), inset 0 0 0 13px #b39152, 0 -6px 60px #18386138; }
 .disc:active { cursor: grabbing; }
-.wood { position: absolute; inset: 5%; width: 90%; fill: none; stroke: #e8c98c; stroke-opacity: .5; stroke-width: .8; }
+.wood { position: absolute; inset: 5%; width: 90%; fill: none; stroke: #fffff7; stroke-opacity: .28; stroke-width: .8; }
 .seat { position: absolute; left: 50%; top: 50%; width: calc(var(--d) * .235); aspect-ratio: 1; margin: calc(var(--d) * -.1175); transform: rotate(var(--a)) translateY(calc(var(--r) * -1)); pointer-events: none; }
 .seat > div { transition: transform .9s var(--ease); transform: scale(.86); }
 .seat.on > div { transform: scale(1.12); }
@@ -51,17 +51,16 @@
 .susan nav a:hover { background: var(--navy); color: var(--ivory); }
 
 /* 4. Ride through the kitchen */
-.stop { position: relative; flex: none; color: var(--ink); }
-.stop h3 { margin: 0; font-weight: 700; text-transform: uppercase; line-height: .88; }
+.stop { position: relative; flex: none; background: var(--c); color: var(--ink); }
+.stop h3 { margin: 0; font-weight: 300; letter-spacing: .04em; text-transform: uppercase; line-height: 1; }
 .stop h3 span { display: block; }
 .stop .scene { background: none; }
 .stop .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--c); }
 @media (min-width: 861px) {
   .js .ride { height: 620vh; }
-  .js .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--now, #d4451c); transition: background .9s ease; }
+  .js .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
   .track { display: flex; height: 100%; }
   html:not(.js) .track { overflow-x: auto; height: 100vh; }
-  html:not(.js) .stop { background: var(--c); }
   .stop { width: 100vw; height: 100%; display: grid; place-items: center; }
   .stop h3 { position: absolute; left: 0; right: 0; top: 5vh; text-align: center; white-space: nowrap; font-size: min(11vw, 23vh); transform: translateX(calc(var(--off, 0) * 40vw)); }
   .stop h3 span { display: inline-block; }
@@ -72,9 +71,9 @@
 }
 
 /* 5. The globe */
-.world { background: radial-gradient(circle at 30% 60%, #2450bd, var(--deep) 70%); color: var(--ivory); }
+.world { background: var(--linen); }
 .world .cities { gap: 0 24px; }
-.world .cities a { color: var(--ivory); font-size: clamp(22px, 2.3vw, 31px); line-height: 1.5; opacity: .62; }
+.world .cities a { font-size: clamp(22px, 2.3vw, 31px); line-height: 1.5; opacity: .66; }
 .world .cities a:hover, .world .cities a[aria-current] { opacity: 1; }
 .world .finder { align-items: center; margin-top: 34px; }
 #globe { display: none; width: 100%; aspect-ratio: 1; cursor: grab; touch-action: pan-y; }
