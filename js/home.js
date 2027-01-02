@@ -30,7 +30,7 @@
   let clock = 0, node = 0, written = false, fly = 0, dirty = true, view = null, mx = 0, my = 0, ax = 0, ay = 0;
   const WRITE = 2900;
   const setStage = () => {
-    const { g, w, h, d } = fit(veil), wide = Math.min(w * .84, h * 1.02, 1040), s0 = wide / 985, top = h * (w < 861 ? .43 : .4) - 201 * s0;
+    const { g, w, h, d } = fit(veil), short = h < 480, wide = Math.min(w * .84, h * (short ? .72 : 1.02), 1040), s0 = wide / 985, top = h * (short ? .34 : w < 861 ? .43 : .4) - 201 * s0;
     view = { g, w, h, d, s0, top };
     under.style.top = `${top + 440 * s0}px`;
     for (const c of [word, ink, wet]) {

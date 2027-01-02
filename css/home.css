@@ -124,3 +124,4 @@ html:not(.js) .track { overflow-x: auto; }
 }
 @media (max-width: 350px) { .susan nav a { padding: 0 11px; font-size: 13px; } }
 html:not(.js) .turners { display: none; }
+@media (max-height: 480px) { .under span { display: none; } }
