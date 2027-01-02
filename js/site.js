@@ -35,7 +35,7 @@
     const see = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       see.unobserve(e.target); e.target.classList.add('in-view');
-    }), { rootMargin: '0px 0px -8% 0px' });
+    }), { rootMargin: '0px 0px 2% 0px' });
     all('.rv, .shot, .pour-list').forEach(el => see.observe(el));
   }
   const top = $('.top');

@@ -157,8 +157,8 @@ footer .links a:hover { background-size: 0 1px; }
 .js .hero .in .serif { animation: rise 1.3s 2.9s var(--ease) both; }
 .js .go { animation: rise 1.3s 3.1s var(--ease) both; }
 .js h2:not(.in-view) span > span { transform: translateY(110%); }
-.js .items li:not(.in-view) > * { transform: translateY(26px); opacity: 0; }
-.js .items li:not(.in-view)::before { transform: scaleX(0); }
+.js .items { transition: opacity .5s ease; }
+.js .items:not(.in-view) { opacity: 0; }
 .js footer .logo path { stroke: currentColor; stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0; transition: stroke-dashoffset 2.2s var(--slow), fill-opacity 1s 1.5s ease; }
 .js footer .logo.in-view path { stroke-dashoffset: 0; fill-opacity: 1; }
 @media (hover: hover) {

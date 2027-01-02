@@ -10,34 +10,14 @@
   const count = Math.ceil(Math.max(innerWidth, screen.width) / 48) + 1;
   all('.tiles').forEach(t => { t.innerHTML = Array.from({ length: count }, (_, i) => `<i style="--i:${i % 40}">${tile}</i>`).join(''); });
 
-  // Prices count up once, then rest on the exact printed price
-  const countUp = el => {
-    const end = el.textContent, start = performance.now(), time = 900;
-    const step = now => {
-      const k = Math.min(1, (now - start) / time);
-      if (k === 1) { el.textContent = end; return; }
-      el.textContent = (end * (1 - (1 - k) ** 3)).toFixed(2);
-      requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-    setTimeout(() => { el.textContent = end; }, time + 200);
-  };
-
   if (!calm) {
     // Reveal titles and dishes as they come into view
-    const reveal = new IntersectionObserver(entries => {
-      let n = 0;
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        reveal.unobserve(e.target);
-        setTimeout(() => {
-          e.target.classList.add('in-view');
-          const price = e.target.querySelector('.price');
-          if (price) countUp(price);
-        }, Math.min(n++, 8) * 80);
-      }
-    }, { rootMargin: '0px 0px -7% 0px' });
-    all('h2, .items li, .tiles, footer .logo').forEach(el => reveal.observe(el));
+    const watch = margin => new IntersectionObserver((entries, o) => entries.forEach(e => {
+      if (e.isIntersecting) { o.unobserve(e.target); e.target.classList.add('in-view'); }
+    }), { rootMargin: `0px 0px ${margin} 0px` });
+    const reveal = watch('-2%'), early = watch('15%');
+    all('.items').forEach(el => early.observe(el));
+    all('h2, .tiles, footer .logo').forEach(el => reveal.observe(el));
 
     // Scenes only move while they are on screen
     const live = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)));
